@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  body {
+    width: {{width}}px;
+    height: {{height}}px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #FAFBFC;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    overflow: hidden;
+  }
+
+  .slide-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Subtle top accent bar */
+  .accent-bar {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, #4F46E5, #7C3AED);
+    border-radius: 3px;
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #A0A3B1;
+    letter-spacing: 2px;
+  }
+
+  .brand-tag {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 500;
+    color: #B0B3C1;
+    letter-spacing: 1px;
+  }
+
+  .heading {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1A1D2E;
+    margin-bottom: 28px;
+    max-width: 90%;
+    letter-spacing: -1px;
+  }
+
+  .body-text {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #4A4E69;
+    max-width: 85%;
+  }
+
+  /* Hook slide (slide 1) special styling */
+  .hook .heading {
+    font-size: 58px;
+    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* CTA slide (last slide) special styling */
+  .cta .heading {
+    font-size: 48px;
+    color: #4F46E5;
+  }
+
+  .cta .body-text {
+    font-size: 22px;
+    font-weight: 500;
+    color: #4F46E5;
+    background: #EEF2FF;
+    padding: 20px 32px;
+    border-radius: 16px;
+    margin-top: 8px;
+  }
+
+  /* Decorative elements */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+    background: #4F46E5;
+  }
+  .deco-1 { width: 300px; height: 300px; top: -80px; left: -80px; }
+  .deco-2 { width: 200px; height: 200px; bottom: -50px; right: -50px; }
+</style>
+</head>
+<body>
+  <div class="deco-circle deco-1"></div>
+  <div class="deco-circle deco-2"></div>
+  <div class="slide-container {{slide_class}}">
+    <div class="accent-bar"></div>
+    <div class="slide-number">{{slide_number}} / {{total_slides}}</div>
+    <h1 class="heading">{{heading}}</h1>
+    <p class="body-text">{{body}}</p>
+    <div class="brand-tag">{{niche}}</div>
+  </div>
+</body>
+</html>

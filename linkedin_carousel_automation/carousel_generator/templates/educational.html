@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  body {
+    width: {{width}}px;
+    height: {{height}}px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(160deg, #FFFBF0 0%, #FFF7E6 50%, #FEF3E2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Geometric decorations */
+  .geo-shape {
+    position: absolute;
+    border-radius: 20px;
+    opacity: 0.08;
+  }
+  .geo-1 {
+    width: 250px; height: 250px;
+    background: #F59E0B;
+    top: -60px; right: -40px;
+    transform: rotate(15deg);
+  }
+  .geo-2 {
+    width: 180px; height: 180px;
+    background: #10B981;
+    bottom: -40px; left: -30px;
+    transform: rotate(-10deg);
+    border-radius: 50%;
+  }
+  .geo-3 {
+    width: 120px; height: 120px;
+    background: #3B82F6;
+    top: 30%; left: -30px;
+    transform: rotate(25deg);
+  }
+
+  .slide-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+  }
+
+  .category-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(0, 0, 0, 0.05);
+    letter-spacing: -2px;
+  }
+
+  .brand-tag {
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #C4A26E;
+    letter-spacing: 1px;
+  }
+
+  .heading {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1C1917;
+    margin-bottom: 24px;
+    max-width: 95%;
+    letter-spacing: -1px;
+  }
+
+  .body-text {
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #57534E;
+    max-width: 90%;
+  }
+
+  /* Numbered bullet for educational feel */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .step-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F59E0B, #EF4444);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .step-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #92400E;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* Hook slide */
+  .hook .heading {
+    font-size: 56px;
+    color: #92400E;
+  }
+  .hook .category-badge {
+    background: rgba(239, 68, 68, 0.10);
+    color: #DC2626;
+  }
+
+  /* CTA slide */
+  .cta .body-text {
+    font-size: 22px;
+    font-weight: 600;
+    color: #92400E;
+    background: rgba(245, 158, 11, 0.10);
+    padding: 22px 30px;
+    border-radius: 16px;
+    border-left: 5px solid #F59E0B;
+    margin-top: 8px;
+  }
+
+  /* Divider line */
+  .divider {
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(90deg, #F59E0B, #EF4444);
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="geo-shape geo-1"></div>
+  <div class="geo-shape geo-2"></div>
+  <div class="geo-shape geo-3"></div>
+  <div class="slide-container {{slide_class}}">
+    <div class="slide-number">{{slide_number_padded}}</div>
+    <div class="step-indicator">
+      <div class="step-circle">{{slide_number}}</div>
+      <span class="step-label">{{step_label}}</span>
+    </div>
+    <div class="divider"></div>
+    <h1 class="heading">{{heading}}</h1>
+    <p class="body-text">{{body}}</p>
+    <div class="brand-tag">{{niche}}</div>
+  </div>
+</body>
+</html>
